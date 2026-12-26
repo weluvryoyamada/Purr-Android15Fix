@@ -5,7 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import com.draco.purr.utils.WM
 
 class VerifyActivityViewModel(application: Application) : AndroidViewModel(application) {
-    private val wm = WM(application.applicationContext.contentResolver)
+    private val wm = WM()
 
     fun resetScale() {
         wm.clearResolution()

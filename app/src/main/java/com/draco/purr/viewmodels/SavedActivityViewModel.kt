@@ -22,7 +22,7 @@ class SavedActivityViewModel(application: Application) : AndroidViewModel(applic
     val recyclerAdapter = SavedRecyclerAdapter(application.applicationContext)
     val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(application.applicationContext)
 
-    private val wm = WM(application.applicationContext.contentResolver)
+    private val wm = WM()
     private val resolutionUtils = ResolutionUtils(wm)
 
     fun prepareRecycler(context: Context, recycler: RecyclerView) {

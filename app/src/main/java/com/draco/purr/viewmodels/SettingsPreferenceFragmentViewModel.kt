@@ -8,7 +8,7 @@ import com.draco.purr.utils.WM
 import java.lang.Exception
 
 class SettingsPreferenceFragmentViewModel(application: Application) : AndroidViewModel(application) {
-    private val wm = WM(application.applicationContext.contentResolver)
+    private val wm = WM()
     private val resolutionUtils = ResolutionUtils(wm)
 
     fun resetScale() {

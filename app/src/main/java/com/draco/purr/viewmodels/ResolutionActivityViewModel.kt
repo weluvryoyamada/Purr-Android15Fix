@@ -7,7 +7,7 @@ import com.draco.purr.utils.ResolutionUtils
 import com.draco.purr.utils.WM
 
 class ResolutionActivityViewModel(application: Application) : AndroidViewModel(application) {
-    private val wm = WM(application.applicationContext.contentResolver)
+    private val wm = WM()
     private val resolutionUtils = ResolutionUtils(wm)
 
     fun getResolution(scale: Float): Resolution {
@@ -35,7 +35,7 @@ class ResolutionActivityViewModel(application: Application) : AndroidViewModel(a
         try {
             wm.setResolution(resolution.width, resolution.height)
             wm.setDisplayDensity(resolutionUtils.getDPI(resolution))
-        } catch (e: NoSuchMethodException) {
+        } catch (e: Exception) {
             e.printStackTrace()
             return false
         }
